@@ -1,0 +1,13 @@
+mode: calibrate
+name: hybrid_single_cfg_fit48
+
+phase: prefix
+switch_step: 9
+single_steps: [7, 16]
+
+# берём те же 48 промптов
+calibration:
+  ridge: 0.003
+
+# в режиме evaluate выбираем common (104 промпта) или late (50)
+group: common

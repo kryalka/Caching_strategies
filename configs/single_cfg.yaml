@@ -1,0 +1,16 @@
+# calibrate, evaluate, submission
+mode: calibrate
+name: hybrid_single_cfg
+
+phase: prefix
+switch_step: 9
+
+# для оценки и генерации выбираем [16] или [7, 16]
+single_steps: [7, 16]
+
+# обучаем оба корректора на тех же промптах, что и L2P
+calibration:
+  ridge: 0.003
+
+# late — 50 промптов, confirm — 64
+group: late

@@ -1,0 +1,55 @@
+# manual, train, search
+mode: manual
+
+manual:
+  limit: 50
+  schedules:
+    uniform: [0, 3, 6, 9, 12, 15, 18, 21, 24]
+    early: &early [0, 1, 3, 6, 9, 12, 16, 20, 24]
+    late: [0, 4, 8, 12, 15, 18, 21, 23, 24]
+
+experiments:
+  added_steps:
+    prompt_indices: [130, 131, 132, 133, 134, 135, 136, 137]
+    candidates: [1, 8, 12, 19, 21, 24]
+
+  swaps_12:
+    prompt_indices: [3, 14, 33, 39, 57, 69, 86, 97, 141, 155, 175, 197]
+
+    swaps:
+      - [4, 19]
+      - [4, 21]
+      - [16, 21]
+
+  # проверяем результат на отдельной подвыборке
+  swaps_50:
+    prompt_indices: [
+      124, 125, 127, 128, 129, 139, 140, 142, 143, 145,
+      146, 147, 149, 150, 151, 152, 154, 156, 157, 158,
+      160, 161, 162, 164, 165, 166, 167, 169, 170, 171,
+      173, 174, 176, 177, 179, 180, 181, 183, 184, 185,
+      186, 188, 189, 190, 191, 193, 194, 195, 198, 199
+    ]
+
+    swaps:
+      - [4, 1]
+      - [4, 21]
+
+training:
+  initial_compute_steps: *early
+
+  budget: 9
+  updates: 24
+  samples_per_update: 4
+  learning_rate: 0.15
+  initial_logit_bias: 0.75
+  entropy_weight: 0.001
+  seed: 42
+
+# подвыборка для обучения
+train_range: [100, 124]
+
+# подвыборки для оценки
+eval_ranges:
+  - [0, 50]
+  - [50, 100]

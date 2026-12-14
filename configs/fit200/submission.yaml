@@ -1,0 +1,7 @@
+# после калибровки генерируем все 200 изображений
+mode: submission
+name: hybrid_single_cfg_fit200
+
+phase: prefix
+switch_step: 9
+single_steps: [7, 16]

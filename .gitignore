@@ -1,0 +1,9 @@
+__pycache__/
+.ipynb_checkpoints/
+teacher.pt
+teacher_latents.safetensors
+teacher_latents.safetensors.tmp
+moe16/
+*.csv
+report.typ
+runs/

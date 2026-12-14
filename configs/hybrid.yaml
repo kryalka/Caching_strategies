@@ -1,0 +1,9 @@
+# evaluate, diagnostic, submission
+mode: evaluate
+
+# prefix — сначала FORA, suffix — сначала L2P
+phase: prefix
+switch_step: 9
+
+# late — 50 промптов, confirm — 64
+group: late

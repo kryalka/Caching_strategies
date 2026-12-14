@@ -1,0 +1,9 @@
+# calibrate — обучить экспертов, submission — собрать CSV 
+mode: calibrate
+name: hybrid_s7_s16_moe
+# expert_counts: [4, 8, 16]
+expert_counts: [16]
+router_seed: 42
+
+# промпты для каждого эксперта выбирает роутер
+base: fit200
